@@ -1,0 +1,8 @@
+{
+  "/chatapi": {
+    "target": "https://6769-104-199-216-71.ngrok-free.app",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

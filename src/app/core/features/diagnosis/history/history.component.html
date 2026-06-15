@@ -1,7 +1,8 @@
-<div class="history-page">
+<!-- <div class="history-page">
+
   <div class="header">
     <h1>Diagnosis History</h1>
-    <button class="back-btn" (click)="goBack()">← Back to Diagnosis</button>
+    <button class="back-btn" (click)="goBack()">← Back</button>
   </div>
 
   <div *ngIf="history.length === 0" class="empty">
@@ -10,26 +11,179 @@
   </div>
 
   <div class="history-grid" *ngIf="history.length > 0">
+
     <div class="history-card" *ngFor="let item of history">
+
       <img [src]="item.image" class="thumb" />
 
       <div class="card-content">
         <h3>{{ item.predicted }}</h3>
+
         <p class="confidence">
-          {{ item.classes[0].confidence * 100 | number: '1.0-0' }}% Confidence
+          {{ (item.classes?.[0]?.confidence || 0) * 100 | number:'1.0-0' }}%
+          Confidence
         </p>
+
         <p class="date">
-          {{ item.date | date: 'medium' }}
+          {{ item.date | date:'medium' }}
         </p>
       </div>
 
       <div class="card-actions">
-        <button class="delete" (click)="deleteItem(item.id)">Delete</button>
+        <button class="delete" (click)="deleteItem(item.id)">
+          Delete
+        </button>
       </div>
+
     </div>
+
   </div>
 
   <div class="clear-section" *ngIf="history.length > 0">
-    <button class="clear-btn" (click)="clearAll()">Clear All History</button>
+    <button class="clear-btn" (click)="clearAll()">
+      Clear All History
+    </button>
   </div>
+
+</div> -->
+
+<div class="history-page">
+
+  <!-- Header -->
+  <div class="top-bar">
+    <div>
+      <h1>Diagnosis History</h1>
+      <p>AI Progress Tracking & Smart Comparison</p>
+    </div>
+
+    <button class="back-btn" (click)="goBack()">
+      ← Back
+    </button>
+  </div>
+
+
+  <!-- Compare Section -->
+  <div class="compare-box" *ngIf="history.length >= 2">
+
+    <h2>Before / After Review</h2>
+
+    <div class="compare-grid">
+
+      <div class="compare-card">
+        <h3>Before</h3>
+        <img [src]="beforeScan.image">
+        <p>{{ beforeScan.predicted }}</p>
+      </div>
+
+      <div class="compare-card">
+        <h3>After</h3>
+        <img [src]="afterScan.image">
+        <p>{{ afterScan.predicted }}</p>
+      </div>
+
+    </div>
+
+
+    <!-- Score -->
+    <div class="progress-line">
+      <div
+        class="progress-fill"
+        [style.width.%]="improvement">
+      </div>
+    </div>
+
+    <div class="score">
+      Improvement Score: {{ improvement }}%
+    </div>
+
+
+    <!-- Table -->
+    <div class="table-wrap">
+
+      <div class="table-head row">
+        <div>Disease</div>
+        <div>Before</div>
+        <div>After</div>
+        <div>Change</div>
+      </div>
+
+      <div
+        class="row"
+        *ngFor="let row of compareRows">
+
+        <div>{{ row.label }}</div>
+
+        <div>{{ row.before }}%</div>
+
+        <div>{{ row.after }}%</div>
+
+        <div
+          [ngClass]="{
+            up: row.diff > 0,
+            down: row.diff < 0,
+            same: row.diff === 0
+          }">
+
+          <span *ngIf="row.diff > 0">▲ +{{ row.diff }}%</span>
+          <span *ngIf="row.diff < 0">▼ {{ row.diff }}%</span>
+          <span *ngIf="row.diff === 0">0%</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Empty -->
+  <div *ngIf="history.length === 0" class="empty">
+    <h3>No History Yet</h3>
+    <p>Your AI scans will appear here.</p>
+  </div>
+
+
+  <!-- Cards -->
+  <div class="history-grid" *ngIf="history.length > 0">
+
+    <div
+      class="history-card"
+      *ngFor="let item of history">
+
+      <img [src]="item.image" class="thumb">
+
+      <div class="content">
+
+        <h3>{{ item.predicted }}</h3>
+
+        <p>
+          Confidence:
+          {{ ((item.classes?.[0]?.confidence || 0) * 100) | number:'1.0-0' }}%
+        </p>
+
+        <p class="date">
+          {{ item.created_at | date:'medium' }}
+        </p>
+
+        <button
+          class="delete-btn"
+          (click)="deleteItem(item.id)">
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Clear -->
+  <div class="clear-wrap" *ngIf="history.length > 0">
+    <button class="clear-btn" (click)="clearAll()">
+      Clear All
+    </button>
+  </div>
+
 </div>

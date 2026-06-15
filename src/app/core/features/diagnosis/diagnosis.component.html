@@ -1,4 +1,5 @@
 <div class="page">
+  <!-- Header -->
   <div class="header">
     <h1>Dental Disease Diagnosis</h1>
     <p>AI-powered clinical image analysis</p>
@@ -6,31 +7,55 @@
     <button class="history-btn" (click)="goToHistory()">View History</button>
   </div>
 
+  <!-- Layout -->
   <div class="grid">
-    <!-- LEFT: Analysis -->
+    <!-- LEFT -->
     <div class="analysis">
+      <!-- Empty -->
       <div *ngIf="state === 'IDLE'" class="empty">
         <h3>No Analysis Yet</h3>
         <p>Upload a dental image to begin.</p>
       </div>
 
-      <div *ngIf="state === 'ANALYZING'" class="analyzing">
-        <h3>AI Processing...</h3>
-        <p>{{ analysisSteps[currentStep] }}</p>
+      <!-- Loading -->
+      <div *ngIf="state === 'ANALYZING'" class="loading-box">
         <div class="loader"></div>
+        <h3>AI Processing...</h3>
+        <p>Please wait while analyzing image</p>
       </div>
 
+      <!-- Result -->
       <div *ngIf="state === 'DONE'" class="result-card">
-        <h2>{{ result.predicted }}</h2>
+        <div class="ultra-ai-top">
+          <img src="../../../../../public/elden-ring-3840x2160-22765.jpg" class="doctor-avatar" />
 
-        <div class="confidence" [ngClass]="getRiskClass(result.classes[0].confidence)">
-          {{ result.classes[0].confidence * 100 | number: '1.0-0' }}% Confidence
+          <div class="ai-info">
+            <h2>{{ result.predicted }}</h2>
+
+            <p>
+              Confidence:
+              {{ result.confidence * 100 | number: '1.0-0' }}%
+            </p>
+
+            <span class="risk-badge">
+              {{ result.severity }}
+            </span>
+          </div>
         </div>
 
+        <div class="confidence" [ngClass]="getRiskClass(result.confidence)">
+          {{ result.confidence * 100 | number: '1.0-0' }}% Confidence
+        </div>
+
+        <div class="severity">
+          {{ result.severity }}
+        </div>
+
+        <!-- Bars -->
         <div *ngFor="let c of result.classes" class="bar-item">
           <div class="bar-header">
-            <span class="label">{{ c.label }}</span>
-            <span class="percentage"> {{ c.confidence * 100 | number: '1.0-0' }}% </span>
+            <span>{{ c.label }}</span>
+            <span> {{ c.confidence * 100 | number: '1.0-0' }}% </span>
           </div>
 
           <div class="bar">
@@ -38,14 +63,27 @@
           </div>
         </div>
 
+        <!-- Recommendations -->
+        <div class="recommend-box">
+          <h4>Recommendations</h4>
+
+          <ul>
+            <li *ngFor="let item of result.recommendations">
+              {{ item }}
+            </li>
+          </ul>
+        </div>
+
+        <!-- Actions -->
         <div class="actions">
           <button (click)="exportPDF()">Export PDF</button>
+
           <button (click)="reset()">New Scan</button>
         </div>
       </div>
     </div>
 
-    <!-- RIGHT: Upload -->
+    <!-- RIGHT -->
     <div class="upload">
       <div
         class="upload-card"
@@ -55,15 +93,12 @@
         (drop)="onDrop($event)"
       >
         <ng-container *ngIf="!previewImage">
-          <!-- SVG ICON -->
           <svg
             width="60"
             height="60"
             fill="none"
             stroke="#14b8a6"
             stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
             viewBox="0 0 24 24"
           >
             <path d="M12 3v12" />
@@ -75,14 +110,29 @@
 
           <label class="file-label">
             Choose File
-            <input type="file" hidden (change)="onFileSelected($event)" />
+            <input hidden type="file" (change)="onFileSelected($event)" />
           </label>
         </ng-container>
 
         <ng-container *ngIf="previewImage">
           <img [src]="previewImage" class="preview" />
+
           <button (click)="startAnalysis()">Analyze Image</button>
         </ng-container>
+        <div *ngIf="errorMessage" class="error-box">
+  <h4>⚠ Invalid Image</h4>
+
+  <p>
+    {{ errorMessage }}
+  </p>
+</div>
+      </div>
+
+      <!-- Gradcam -->
+      <div class="gradcam-box" *ngIf="state === 'DONE'">
+        <h3>AI Focus Area</h3>
+
+        <img [src]="gradcamImage" class="gradcam-img" />
       </div>
     </div>
   </div>

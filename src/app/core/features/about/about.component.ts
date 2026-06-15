@@ -125,7 +125,7 @@ export class AboutComponent implements AfterViewInit {
     {
       name: 'Dr. Michael Chen',
       role: 'Dental Technology Lead',
-      img: '/images/team.jpeg',
+      img: '/images/team1.jpg',
       bio: 'Expert dentist and innovator combining clinical practice with cutting-edge technology...',
       expertise: ['Digital Dentistry', 'Clinical Practice', 'Technology Integration'],
       achievements: ['20+ years experience', 'Dental Innovation Award', 'Published researcher']
@@ -133,7 +133,7 @@ export class AboutComponent implements AfterViewInit {
     {
       name: 'Dr. Emily Rodriguez',
       role: 'Product Manager',
-      img: '/images/team.jpeg',
+      img: '/images/team2.jpg',
       bio: 'Strategic product leader with expertise in healthcare technology...',
       expertise: ['Product Strategy', 'Healthcare Tech', 'UX Design'],
       achievements: ['Launched 10+ products', 'Healthcare Leader 2024', 'Forbes 30 Under 30']
@@ -141,7 +141,7 @@ export class AboutComponent implements AfterViewInit {
     {
       name: 'Dr. James Williams',
       role: 'Software Architect',
-      img: '/images/team.jpeg',
+      img: '/images/team3.jpg',
       bio: 'Full-stack architect specializing in scalable healthcare systems...',
       expertise: ['Cloud Architecture', 'System Design', 'Medical Data Security'],
       achievements: ['Built 5+ platforms', 'AWS Certified', 'Security Expert']

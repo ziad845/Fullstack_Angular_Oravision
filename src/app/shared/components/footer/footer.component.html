@@ -3,9 +3,13 @@
     <!-- Header -->
     <div class="flex items-center justify-between mb-8">
       <div class="text-sm text-slate-700">Meet Our Team</div>
-      <a class="text-sm underline text-teal-700 hover:text-emerald-600 transition-colors" href="#"
-        >View Full Team</a
+      <a
+        routerLink="/about"
+        fragment="leadership-team"
+        class="text-sm underline text-teal-700 hover:text-emerald-600 transition-colors"
       >
+        View Full Team
+      </a>
     </div>
 
     <!-- Team Avatars -->
@@ -67,10 +71,22 @@
         <ul class="space-y-2 text-sm text-slate-600">
           <li *ngFor="let a of links.about">
             <a
+              *ngIf="a === 'Our Team'; else normalLink"
+              routerLink="/about"
+              fragment="leadership-team"
               class="hover:underline hover:text-emerald-600 transition-colors duration-150"
-              href="#"
-              >{{ a }}</a
             >
+              {{ a }}
+            </a>
+
+            <ng-template #normalLink>
+              <a
+                class="hover:underline hover:text-emerald-600 transition-colors duration-150"
+                href="#"
+              >
+                {{ a }}
+              </a>
+            </ng-template>
           </li>
         </ul>
       </div>

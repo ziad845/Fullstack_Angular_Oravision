@@ -1,1 +1,167 @@
-<p>chatbot works!</p>
+<!-- <div class="chat-page">
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="left">
+        <div class="bot-icon">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 2a2 2 0 0 1 2 2v1h1a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-1v1a2 2 0 0 1-4 0v-1H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h1V4a2 2 0 0 1 2-2z"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <h3>Dental AI</h3>
+          <span>Online</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-body" #chatContainer>
+      <div *ngFor="let msg of messages" class="message" [ngClass]="msg.sender">
+        <div class="bubble">
+          {{ msg.text }}
+        </div>
+      </div>
+
+      <div class="message bot" *ngIf="isTyping">
+        <div class="bubble typing"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input [(ngModel)]="message" (keydown.enter)="sendMessage()" placeholder="اكتب سؤالك..." />
+
+      <button (click)="sendMessage()">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 21L23 12L2 3V10L17 12L2 14V21Z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="chat-features">
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 13h2v-2H3v2zm4 6h2V5H7v14zm4-4h2V9h-2v6zm4 4h2V3h-2v16z" />
+        </svg>
+      </div>
+      <h4>Find Hospitals</h4>
+      <p>Locate nearby dental clinics and hospitals</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2L2 7l10 5 10-5-10-5zm0 7L2 4v6l10 5 10-5V4l-10 5z" />
+        </svg>
+      </div>
+      <h4>Product Recommendations</h4>
+      <p>Get suggestions for dental care products</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 2C8 2 5 5 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5z"
+          />
+        </svg>
+      </div>
+      <h4>Health Tips</h4>
+      <p>Learn about maintaining oral health</p>
+    </div>
+  </div>
+</div> -->
+
+<div class="chat-page">
+  <!-- Chat Box -->
+  <div class="chat-container">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="left">
+        <div class="bot-icon">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 2a2 2 0 0 1 2 2v1h1a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-1v1a2 2 0 0 1-4 0v-1H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h1V4a2 2 0 0 1 2-2z"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <h3>Dental AI</h3>
+          <span>Online</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Body -->
+    <div class="chat-body" #chatContainer>
+      <!-- Messages -->
+      <div *ngFor="let msg of messages" class="message" [ngClass]="msg.sender">
+        <div class="bubble">
+          {{ msg.text }}
+        </div>
+      </div>
+
+      <!-- Typing Animation -->
+      <div class="message bot" *ngIf="isTyping">
+        <div class="bubble typing">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input">
+      <input [(ngModel)]="message" (keydown.enter)="sendMessage()" placeholder="اكتب سؤالك..." />
+
+      <button (click)="sendMessage()">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 21L23 12L2 3V10L17 12L2 14V21Z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="chat-features">
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 13h2v-2H3v2zm4 6h2V5H7v14zm4-4h2V9h-2v6zm4 4h2V3h-2v16z" />
+        </svg>
+      </div>
+
+      <h4>Find Hospitals</h4>
+      <p>Locate nearby dental clinics and hospitals</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2L2 7l10 5 10-5-10-5zm0 7L2 4v6l10 5 10-5V4l-10 5z" />
+        </svg>
+      </div>
+
+      <h4>Product Recommendations</h4>
+      <p>Get suggestions for dental care products</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 2C8 2 5 5 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5z"
+          />
+        </svg>
+      </div>
+
+      <h4>Health Tips</h4>
+      <p>Learn about maintaining oral health</p>
+    </div>
+  </div>
+</div>

@@ -69,10 +69,29 @@
           <li>
             <a
               routerLink="/diagnosis"
-              routerLinkActive="active-link"
+              [class.active-link]="router.url === '/diagnosis'"
               class="block py-2 px-3 md:p-2 md:bg-transparent text-gray-700 hover:text-white hover:bg-[#06b6d4] rounded-base"
             >
               <i class="fa-solid fa-arrow-up-from-bracket"></i> Diagnosis
+            </a>
+          </li>
+          <li>
+            <a
+              routerLink="/diagnosis/history"
+              [class.active-link]="router.url === '/diagnosis/history'"
+              class="block py-2 px-3 md:p-2 md:bg-transparent text-gray-700 hover:text-white hover:bg-[#06b6d4] rounded-base"
+            >
+              <i class="fa-solid fa-clock-rotate-left"></i> Tracking
+            </a>
+          </li>
+          
+          <li>
+            <a
+              routerLink="/chatbot"
+              routerLinkActive="active-link"
+              class="block py-2 px-3 md:p-2 md:bg-transparent text-gray-700 hover:text-white hover:bg-[#06b6d4] rounded-base"
+            >
+              <i class="fa-regular fa-message"></i> Chatbot
             </a>
           </li>
 
@@ -86,15 +105,6 @@
             </a>
           </li>
 
-          <li>
-            <a
-              routerLink="/chatbot"
-              routerLinkActive="active-link"
-              class="block py-2 px-3 md:p-2 md:bg-transparent text-gray-700 hover:text-white hover:bg-[#06b6d4] rounded-base"
-            >
-              <i class="fa-regular fa-message"></i> Chatbot
-            </a>
-          </li>
 
           <li>
             <a

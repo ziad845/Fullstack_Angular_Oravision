@@ -1,23 +1,63 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Component, ViewChild, ElementRef } from '@angular/core';
+import { ChatService } from '../chatbot/chat.service';
 
-import { ChatbotComponent } from './chatbot.component';
+@Component({
+  selector: 'app-chatbot',
+  standalone: true,
+  templateUrl: './chatbot.component.html',
+  styleUrls: ['./chatbot.component.css']
+})
+export class ChatbotComponent {
 
-describe('ChatbotComponent', () => {
-  let component: ChatbotComponent;
-  let fixture: ComponentFixture<ChatbotComponent>;
+  message = '';
+  messages: any[] = [];
+  isTyping = false;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [ChatbotComponent]
-    })
-    .compileComponents();
+  @ViewChild('chatContainer') chatContainer!: ElementRef;
 
-    fixture = TestBed.createComponent(ChatbotComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+  constructor(private chatService: ChatService) {}
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+  sendMessage() {
+    if (!this.message.trim()) return;
+
+    // 👤 رسالة اليوزر
+    this.messages.push({
+      text: this.message,
+      sender: 'user'
+    });
+
+    const userMessage = this.message;
+    this.message = '';
+
+    this.isTyping = true;
+
+    this.scrollToBottom();
+
+    this.chatService.sendMessage(userMessage).subscribe({
+      next: (res) => {
+        this.messages.push({
+          text: res.reply,
+          sender: 'bot'
+        });
+
+        this.isTyping = false;
+        this.scrollToBottom();
+      },
+      error: () => {
+        this.messages.push({
+          text: 'حصل خطأ 😢',
+          sender: 'bot'
+        });
+
+        this.isTyping = false;
+      }
+    });
+  }
+
+  scrollToBottom() {
+    setTimeout(() => {
+      this.chatContainer.nativeElement.scrollTop =
+        this.chatContainer.nativeElement.scrollHeight;
+    }, 100);
+  }
+}
