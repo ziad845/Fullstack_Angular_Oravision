@@ -27,6 +27,9 @@ export class DiagnosisComponent {
 
   isDragging = false;
 
+  showCamera = false;
+  videoStream: MediaStream | null = null;
+
   constructor(
     private http: HttpClient,
     private router: Router,
@@ -94,14 +97,12 @@ export class DiagnosisComponent {
           this.state = 'IDLE';
           return;
         }
-       if (!res.probabilities) {
+        if (!res.probabilities) {
+          this.errorMessage = 'Invalid response from AI model';
 
-  this.errorMessage =
-    'Invalid response from AI model';
-
-  this.state = 'IDLE';
-  return;
-}
+          this.state = 'IDLE';
+          return;
+        }
 
         const classes = Object.entries(res.probabilities)
           .map(([label, confidence]) => ({
@@ -201,5 +202,25 @@ export class DiagnosisComponent {
     if (value > 0.75) return 'high';
     if (value > 0.45) return 'medium';
     return 'low';
+  }
+  async openCamera() {
+    try {
+      this.videoStream = await navigator.mediaDevices.getUserMedia({
+        video: true,
+      });
+
+      this.showCamera = true;
+
+      setTimeout(() => {
+        const video = document.getElementById('cameraVideo') as HTMLVideoElement;
+
+        if (video) {
+          video.srcObject = this.videoStream;
+        }
+      }, 100);
+    } catch (err) {
+      console.error(err);
+      alert('Cannot access camera');
+    }
   }
 }

@@ -1,0 +1,57 @@
+.telegram-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+
+  width: 60px;
+  height: 60px;
+
+  background: #229ed9;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+  z-index: 9999;
+
+  transition: all 0.3s ease;
+}
+
+.telegram-float:hover {
+  transform: scale(1.1);
+}
+
+.telegram-float img {
+  width: 30px;
+  height: 30px;
+  filter: brightness(0) invert(1);
+}
+
+.telegram-tooltip {
+  position: absolute;
+  right: 75px;
+
+  white-space: nowrap;
+
+  background: #1e293b;
+  color: white;
+
+  padding: 8px 12px;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: all 0.3s ease;
+}
+
+.telegram-float:hover .telegram-tooltip {
+  opacity: 1;
+  visibility: visible;
+}

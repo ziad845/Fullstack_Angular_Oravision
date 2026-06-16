@@ -108,10 +108,22 @@
 
           <p>Drag & Drop Dental Image</p>
 
-          <label class="file-label">
-            Choose File
-            <input hidden type="file" (change)="onFileSelected($event)" />
-          </label>
+          <div class="upload-buttons">
+            <label class="file-label">
+              Choose File
+              <input hidden type="file" (change)="onFileSelected($event)" />
+            </label>
+
+            <button class="file-label" (click)="openCamera()">📷 Take Photo</button>
+          </div>
+
+          <div *ngIf="showCamera" class="camera-box">
+            <video id="cameraVideo" autoplay playsinline width="300"></video>
+
+            <br />
+
+            <button>Capture Photo</button>
+          </div>
         </ng-container>
 
         <ng-container *ngIf="previewImage">
@@ -120,12 +132,12 @@
           <button (click)="startAnalysis()">Analyze Image</button>
         </ng-container>
         <div *ngIf="errorMessage" class="error-box">
-  <h4>⚠ Invalid Image</h4>
+          <h4>⚠ Invalid Image</h4>
 
-  <p>
-    {{ errorMessage }}
-  </p>
-</div>
+          <p>
+            {{ errorMessage }}
+          </p>
+        </div>
       </div>
 
       <!-- Gradcam -->
