@@ -24,7 +24,7 @@ export const routes: Routes = [
   {
     path: '',
     component: AuthLayoutComponent,
-    //canActivate: [isLggedGuard],
+    canActivate: [isLggedGuard],
     children: [
       { path: 'login', component: LoginComponent, title: 'login page' },
       { path: 'register', component: RegisterComponent, title: 'register page' },
@@ -35,7 +35,7 @@ export const routes: Routes = [
   {
     path: '',
     component: BlankLayoutComponent,
-    // canActivate: [authGuard],
+     canActivate: [authGuard],
     children: [
       { path: 'home', component: HomeComponent, title: 'home page' },
 

@@ -7,13 +7,11 @@ export const isLggedGuard: CanActivateFn = (route, state) => {
 const cookieService = inject(CookieService)
   const router = inject(Router)
   
-  if (cookieService.check("token")) {
-    return router.parseUrl('/login');
-  } else {
-    
-     return true;
-  }
-
+if (cookieService.check("token")) {
+  return router.parseUrl('/home');
+} else {
+  return true;
+}
 
 
 };
